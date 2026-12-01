@@ -1,0 +1,17 @@
+# dependencies / build output
+node_modules/
+out/
+dist/
+
+# packaged extension
+*.vsix
+
+# editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# runtime artifacts
+*.log
+dlpout/

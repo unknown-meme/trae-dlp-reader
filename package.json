@@ -1,0 +1,75 @@
+{
+  "name": "dsh-dlp-bridge",
+  "displayName": "DSH DLP Bridge",
+  "description": "在 IDE 扩展宿主内读取本机 DLP 透明加密文件，并通过 127.0.0.1 回环 HTTP 提供给外部工具。只做读，不做写业务文件、不碰密钥。",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unknown-meme/trae-dlp-reader.git"
+  },
+  "homepage": "https://github.com/unknown-meme/trae-dlp-reader#readme",
+  "bugs": {
+    "url": "https://github.com/unknown-meme/trae-dlp-reader/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "dsh",
+    "dlp",
+    "esafenet",
+    "bridge",
+    "trae",
+    "transparent-encryption"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dshDlpBridge.status",
+        "title": "DSH DLP Bridge: 显示状态"
+      },
+      {
+        "command": "dshDlpBridge.selftest",
+        "title": "DSH DLP Bridge: 自检（读一个文件并判断是否明文）"
+      }
+    ],
+    "configuration": {
+      "title": "DSH DLP Bridge",
+      "properties": {
+        "dshDlpBridge.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用 127.0.0.1 回环读取服务。"
+        },
+        "dshDlpBridge.port": {
+          "type": "number",
+          "default": 0,
+          "description": "监听端口。0 = 由系统分配（推荐，端口写进锁文件）。"
+        },
+        "dshDlpBridge.extraRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "额外允许读取的目录。工作区目录与系统临时目录默认已允许，其余路径一律拒绝。"
+        },
+        "dshDlpBridge.maxBytes": {
+          "type": "number",
+          "default": 33554432,
+          "description": "单文件读取上限（字节），默认 32MB。"
+        }
+      }
+    }
+  }
+}
